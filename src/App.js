@@ -11,10 +11,15 @@ function App() {
     setResult(isNaN(sum) ? 'Invalid input' : sum);
   };
 
+  const handleSubtract = () => {
+    const difference = parseFloat(num1) - parseFloat(num2);
+    setResult(isNaN(difference) ? 'Invalid input' : difference);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <h1>Addition Calculator</h1>
+        <h1>Calculator</h1>
         <input
           type="number"
           placeholder="Enter first number"
@@ -28,6 +33,7 @@ function App() {
           onChange={(e) => setNum2(e.target.value)}
         />
         <button onClick={handleAdd}>Add</button>
+        <button onClick={handleSubtract}>Subtract</button>
         {result !== null && <p>Result: {result}</p>}
       </header>
     </div>
